@@ -1087,6 +1087,126 @@ $$
 
 を得る.
 
+## 演習問題3.7
+### (a)
+
+$$
+\theta \sim I(0, 1), \quad y_1 \mid \theta \sim \operatorname{binom}(n_1, \theta) 
+$$
+
+とする. 事後分布を求めると
+
+$$
+p(\theta \mid y_1) \propto p(y_1 \mid \theta) p(\theta) \propto \theta^{y_1} (1 - \theta)^{n_1 - y_1}
+$$
+
+である. 
+
+$$
+\begin{aligned}
+\int_0^1 \theta^{n_1} (1 - \theta)^{n_1 - y_1} d\theta = \frac{\Gamma(y_1 + 1) \Gamma(n_1 - y_1 + 1)}{\Gamma(n_1 + 2)}
+\end{aligned}
+$$
+
+なので
+
+$$
+p(\theta \mid y_1) =\frac{\Gamma(n_1 + 2)}{\Gamma(y_1 + 1) \Gamma(n_1 - y_1 + 1)}\, \theta^{y_1} (1 - \theta)^{n_1 - y_1}
+$$
+
+を得る. $n_1 = 15, y_1 = 2$ を代入すると
+
+$$
+p(\theta \mid y_1) = \frac{\Gamma(17)}{\Gamma(3) \Gamma(14)} \theta^{2} (1 - \theta)^{13}
+$$
+
+である. 描画結果は以下のようになる.
+
+![](/images/section-3/3-7-a.png)
+
+期待値, 標準偏差, モードは以下である.
+
+$$
+\begin{aligned}
+E[\theta \mid y_1 = 2] &= \frac{3}{17}\\
+\operatorname{mode}[\theta \mid y_1 = 2] &= \frac{2}{15} \\
+\operatorname{Var}[\theta \mid y_1 = 2] &= \frac{7}{867} \\
+\operatorname{sd}[\theta \mid y_1 = 2] &= \frac{\sqrt{21}}{51} \\
+\end{aligned}
+$$
+
+
+### (b)
+#### (ⅰ)
+$p(Y_2 = y_2 \mid Y_1 = 2)$ は, $p(Y_2 = y_2, \theta \mid Y_1 = 2)$ を $\theta$ で積分した周辺分布と見做せるので
+
+$$
+\begin{aligned}
+p(Y_2 = y_2 \mid Y_1 = 2) 
+    &= \int_0^1 p(Y_2 = y_2, \theta \mid Y_1 = 2)\, d \theta \\
+    &= \int_0^1 p(Y_2 = y_2 \mid \theta, Y_1 = 2)\, p(\theta \mid  Y_1 = 2) d \theta \\
+\end{aligned}
+$$
+
+となる. 等式
+
+$$
+\int_0^1 p(Y_2 = y_2 \mid \theta, Y_1 = 2)\, p(\theta \mid  Y_1 = 2) d \theta = \int_0^1 p(Y_2 = y_2 \mid \theta)\, p(\theta \mid  Y_1 = 2) d \theta 
+$$
+
+が成り立つためには
+
+$$
+\begin{aligned}
+&p\, (Y_2 = y_2 \mid \theta, Y_1 = 2) = p\, (Y_2 = y_2 \mid \theta) \\
+\Leftrightarrow \quad &p\, (Y_2 = y_2 \mid \theta, Y_1 = 2)p\, (Y_1 = 2 \mid \theta) = p\, (Y_2 = y_2 \mid \theta) p\, (Y_1 = 2 \mid \theta) \\
+\Leftrightarrow \quad &p\, (Y_1 = 2, Y_2 = y_2 \mid \theta) = p\, (Y_2 = y_2 \mid \theta) p\, (Y_1 = 2 \mid \theta) \\
+\end{aligned}
+$$
+
+という仮定が必要である. 
+
+#### (ⅱ)(ⅲ)
+
+$$
+\begin{aligned}
+p(\theta \mid Y_1 = y_1) &= \frac{\Gamma(n_1 + 2)}{\Gamma(y_1 + 1) \Gamma(n_1 - y_1 + 1)}\, \theta^{y_1} (1 - \theta)^{n_1 - y_1} \\
+
+p(Y_2 = y_2 \mid \theta) &= {}_{n_2} C_{y_2} \theta^{y_2} (1 - \theta)^{n_2 - y_2} = \frac{\Gamma(n_2 + 1)}{\Gamma(y_2 + 1) \Gamma(n_2 - y_2 + 1)}\theta^{y_2} (1 - \theta)^{n_2 - y_2} \\
+
+\end{aligned}
+$$
+
+より与えられた積分に代入して整理すると
+
+$$
+\begin{aligned}
+p(Y_2 = y_2 \mid Y_1 = y_1) 
+    &= \int_0^1 p(Y_2 = y_2 \mid \theta)\, p(\theta \mid  Y_1 = y_1) d \theta \\
+    &=  \frac{\Gamma(n_1 + 2)}{\Gamma(y_1 + 1) \Gamma(n_1 - y_1 + 1)}  \frac{\Gamma(n_2 + 1)}{\Gamma(y_2 + 1) \Gamma(n_2 - y_2 + 1)} \\
+    &\quad \cdot \int_0^1 \theta^{y_1 + y_2} (1 - \theta)^{n_1 + n_2 - y_1 - y_2} d \theta \\
+    &= \frac{\Gamma(n_1 + 2)}{\Gamma(y_1+1)\Gamma(n_1 - y_1 + 1)}\frac{\Gamma(n_2 + 1)}{\Gamma(y_2+1)\Gamma(n_2 - y_2 + 1)} \\
+    &\quad \cdot \frac{\Gamma(y_1 + y_2 + 1)\Gamma(n_1 + n_2 - y_1 - y_2 + 1)}{\Gamma(n_1 + n_2 + 2)} \\
+\end{aligned}
+$$
+
+となる. $n_1 = 15, y_1 = 2, n_2 = 278$ を代入することで
+
+$$
+\begin{aligned}
+p(Y_2 = y_2 \mid Y_1 = 2) 
+    &= \frac{\Gamma(17)}{\Gamma(3)\Gamma(14)}\cdot \frac{\Gamma(279)}{\Gamma(y_2+1)\Gamma(279 - y_2)} \cdot \frac{\Gamma(y_2 + 3)\Gamma(292 - y_2)}{\Gamma(295)} \\
+\end{aligned}
+$$
+
+を得る.
+
+### (c)
+
+### (d)
+
+
+
 ## 演習問題3.10
 ### (a)
 $\theta \sim \operatorname{beta}(a, b)$ とし, $\displaystyle \psi = \log \left(\frac{\theta}{1 - \theta} \right)$ とすると
