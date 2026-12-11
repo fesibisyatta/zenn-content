@@ -1226,6 +1226,53 @@ $$
 
 なので, 事後分布もGalenshore分布に従う. よって, 共役事前分布として, $\operatorname{Galenshore}(b, \tau)$ がある.
 
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.special import gamma
+
+# ggplotスタイルを適用
+plt.style.use('ggplot')
+
+
+def galenshore_pdf(y, a, theta):
+    """Galenshore分布の確率密度関数"""
+    return (2 / gamma(a)) * (theta**(2 * a)) * (y**(2 * a - 1)) * np.exp(-(theta**2) * (y**2))
+
+# y軸（定義域: y > 0）の設定
+y = np.linspace(0.001, 4.0, 500)
+
+# プロットの準備
+fig, ax = plt.subplots(figsize=(8, 5), dpi=100)
+
+# パラメータ (a, theta) の組み合わせ
+params = [
+    (1.0, 1.0, 'a=1.0, θ=1.0 (Rayleigh)'),
+    (1.5, 1.0, 'a=1.5, θ=1.0 (Maxwell)'),
+    (3.0, 1.0, 'a=3.0, θ=1.0'),
+    (1.5, 1.5, 'a=1.5, θ=1.5')
+]
+
+# 各パラメータで描画
+for a, theta, label in params:
+    pdf = galenshore_pdf(y, a, theta)
+    ax.plot(y, pdf, linewidth=2.2, label=label)
+
+# グラフの装飾
+ax.set_title('Probability Density Function of Galenshore Distribution', fontsize=13, pad=12)
+ax.set_xlabel('y', fontsize=11)
+ax.set_ylabel('Density p(y | a, θ)', fontsize=11)
+ax.set_xlim(0, 4.0)
+ax.set_ylim(0, None)
+ax.legend(frameon=True, facecolor='white', fontsize=10)
+
+plt.tight_layout()
+plt.show()
+```
+描画結果は以下の通り. Galenshore分布はいくつかの確率分布（レイリー分布やマクスウェル分布など）と関連がある.
+![画像の説明](/images/section-3/3-9-a.png)
+
+
 ### (b)
 
 $$Y_1, \cdots, Y_n \sim \operatorname{i.i.d}\, \operatorname{Galenshore}(a, \theta)$$
