@@ -515,13 +515,13 @@ $$
 なので
 
 $$
-E[\theta_A] = \frac{237}{20}, \quad E[\theta_A] = \frac{125}{14}
+E[\theta_A] = \frac{237}{20}, \quad E[\theta_B] = \frac{125}{14}
 $$
 
 である.
 
 #### 事後分散
-$\theta \sim gamma(a, b)$ のときの分散は
+$\theta \sim \operatorname{gamma}(a, b)$ のときの分散は
 
 $$
 Var(\theta) = \frac{a}{b^2}
@@ -530,7 +530,7 @@ $$
 だったことを思い出すと
 
 $$
-\theta_A \mid y_{A1}, \dots, y_{Am} \sim gamma(237, 20), \quad \theta_B \mid y_{B1}, \dots, y_{Bm} \sim gamma(125, 14)
+\theta_A \mid y_{A1}, \dots, y_{Am} \sim \operatorname{gamma}(237, 20), \quad \theta_B \mid y_{B1}, \dots, y_{Bm} \sim \operatorname{gamma}(125, 14)
 $$
 
 なので
@@ -1205,6 +1205,100 @@ $$
 
 ### (d)
 
+## 演習問題3.9
+
+### (a)
+$\theta \sim \operatorname{Galenshore}(b, \tau)$ とすると
+
+$$
+\begin{aligned}
+p(\theta \mid y) &\propto p(y \mid \theta) p(\theta) \\
+    &= \frac{2}{\Gamma(a)} \theta^{2a} y^{2a - 1} e^{- \theta^2 y^2} \cdot \frac{2}{\Gamma(b)} \tau^{2b} \theta^{2b - 1} e^{- \tau^2 \theta^2} \\
+    &\propto \theta^{2(a + b) - 1} e^{- (\tau^2 + y^2)\theta^2}
+\end{aligned}
+$$
+
+となる.  従って
+
+$$
+\theta \mid y \sim \operatorname{Galenshore}(a + b, \sqrt{\tau^2 + y^2})
+$$
+
+なので, 事後分布もGalenshore分布に従う. よって, 共役事前分布として, $\operatorname{Galenshore}(b, \tau)$ がある.
+
+### (b)
+
+$$Y_1, \cdots, Y_n \sim \operatorname{i.i.d}\, \operatorname{Galenshore}(a, \theta)$$
+
+とする. また, $\theta$ の共役事前分布として
+
+$$\theta \sim \operatorname{Galenshore}(b, \tau)$$
+
+を考える. このとき, $\theta$ の事後分布は
+
+$$
+\begin{aligned}
+p(\theta \mid y_1, \cdots, y_n) &\propto p(y_1, \cdots, y_n \mid \theta) p(\theta) \\
+    &= \left( \prod_{i = 1}^n \frac{2}{\Gamma(a)} \theta^{2a} y_i^{2a - 1} e^{- \theta^2 y_i^2} \right) \cdot \frac{2}{\Gamma(b)} \tau^{2b} \theta^{2b - 1} e^{- \tau^2 \theta^2} \\
+    &\propto \theta^{2(na + b) - 1} e^{- (\tau^2 + \sum_{i = 1}^n y_i^2)\theta^2} \\ 
+\end{aligned}
+$$
+
+より事後分布は
+
+$$
+\theta \mid y_1, \cdots, y_n \sim \operatorname{Galenshore} \left(na + b, \sqrt{\tau^2 + \sum_{i = 1}^n y_i^2} \right)
+$$
+
+となる.
+
+### (c)
+
+$$
+\begin{aligned}
+\frac{p(\theta_a \mid y_1, \cdots, y_n)}{p(\theta_b \mid y_1, \cdots, y_n)} 
+    &= \frac{\theta_a^{2(na+b) - 1}e^{-(\tau^2 + \sum_{i = 1}^n y_i^2)\theta^2_a}}{\theta_b^{2(na+b) - 1}e^{-(\tau^2 + \sum_{i = 1}^n y_i^2)\theta^2_b}} \\
+    &= \left(\frac{\theta_a}{\theta_b} \right)^{2(na+b) - 1}e^{-(\tau^2 + \sum_{i = 1}^n y_i^2)(\theta^2_a - \theta^2_b)} \\
+\end{aligned}
+$$
+
+である. 従って
+
+$$T := \sum_{i = 1}^n Y_i^2$$
+
+とおけば, $T$ が十分統計量である.
+
+### (d)
+$Y \sim \operatorname{Galenshore}(a, \theta)$ のとき
+
+$$
+E[Y \mid \theta] = \frac{\Gamma(a + \frac{1}{2})}{\theta \Gamma(a)}
+$$
+
+より, $\theta \mid y_1, \cdots, y_n \sim \operatorname{Galenshore} \left(na + b, \sqrt{\tau^2 + \sum_{i = 1}^n y_i^2} \right)$ のとき
+
+$$
+E[\theta \mid y_1, \cdots, y_n] = \frac{\Gamma(na + b + \frac{1}{2})}{\Gamma(na + b) \sqrt{\tau^2 + \sum_{i = 1}^n y_i^2}}
+$$
+
+を得る.
+
+### (e)
+
+$$
+\begin{aligned}
+p(\tilde{y} \mid y_1, \cdots, y_n) 
+    &= \int_0^\infty p(\tilde{y}, \theta \mid y_1, \cdots, y_n) d\theta \\
+    &= \int_0^\infty p(\tilde{y} \mid \theta, y_1, \cdots, y_n)p(\theta \mid y_1, \cdots, y_n) d\theta \\
+    &= \int_0^\infty \frac{2}{\Gamma(a)} \theta^{2a} \tilde{y}^{2a - 1} e^{- \theta^2 \tilde{y}^2} \cdot \frac{2}{\Gamma(na + b)} \left(\tau^2 + \sum_{i = 1}^n y_i^2 \right)^{na + b} \theta^{2(na + b) - 1} e^{-(\tau^2 + \sum_{i = 1}^n y_i^2)\theta^2} d\theta \\
+    &= \frac{4}{\Gamma(a)\Gamma(na + b)} \tilde{y}^{2a - 1}  \left(\tau^2 + \sum_{i = 1}^n y_i^2 \right)^{na + b} \int_0^\infty \theta^{2((n + 1)a + b) - 1} e^{-(\tau^2 + \tilde{y}^2 + \sum_{i = 1}^n y_i^2) \theta^2} d\theta \\
+    &= \frac{2\Gamma((n+1)a + b)}{\Gamma(a)\Gamma(na + b)} \tilde{y}^{2a - 1} \frac{\left(\tau^2 + \sum_{i = 1}^n y_i^2 \right)^{na + b}}{\left(\tilde{y}^2 + \tau^2 +  \sum_{i = 1}^n y_i^2 \right)^{(n + 1)a + b}} \\
+
+    &= \frac{2}{B(a, na + b)}  \frac{1}{\tilde{y}} \left(\frac{\tau^2 + \sum_{i = 1}^n y_i^2}{\tilde{y}^2 + \tau^2 + \sum_{i = 1}^n y_i^2} \right)^{na + b}\left(\frac{\tilde{y}^2}{\tilde{y}^2 + \tau^2 + \sum_{i = 1}^n y_i^2} \right)^{a}
+
+
+\end{aligned}
+$$
 
 
 ## 演習問題3.10
