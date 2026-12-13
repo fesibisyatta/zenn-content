@@ -1512,5 +1512,68 @@ $$
 
 を得るので, (b) で得た結果と一致する.
 
+## 演習問題3.12
+### (a)
+$\displaystyle p(Y = y \mid \theta) = \frac{\theta^y}{y!}e^{-\theta}$ より
+
+$$
+\begin{aligned}
+\frac{\partial^2 }{\partial \theta^2} \log p(Y = y \mid \theta) = - \frac{y}{\theta^2}
+\end{aligned}
+$$
+
+なので, フィッシャー情報量 $I(\theta)$ は
+
+$$
+I(\theta) = \frac{1}{\theta}
+$$
+
+である. 従って, ジェフリーズ事前分布 $p_J(\theta)$ は
+
+$$
+p_J(\theta) \propto \sqrt{I(\theta)} = \frac{1}{\sqrt{\theta}}
+$$
+
+となる.
+
+$$
+\int_0^\infty \frac{1}{\sqrt{\theta}} d\theta =\infty
+$$
+
+より, 発散してしまうので, 確率密度関数とはならない.   
+
+$\theta$ の事前分布として, ガンマ分布 $\operatorname{gamma}(a, b)$ を用いた場合, 事後分布は 
+
+$$\theta \mid y \sim \operatorname{dgamma}(\theta, a + y, b + 1)$$
+
+である. ジェフリーズの方法による事後分布は
+
+$$
+p(\theta \mid y) \propto p(y \mid \theta) p_J(\theta) = \frac{\theta^{y - \frac{1}{2}}}{y!} e^{-\theta} = \frac{1}{\Gamma(y + 1)} \theta^{y + 1/2 -1}e^{-\theta} \sim \operatorname{dgamma} \left(\theta, y + \frac{1}{2}, 1 \right)
+$$
+
+である. 
+
+### (b)
+
+$$
+\begin{aligned}
+f(\theta, y) \propto \sqrt{I(\theta)} \cdot p(y \mid \theta) = \frac{\theta^{y - \frac{1}{2}}}{y!} e^{-\theta}
+\end{aligned}
+$$
+
+
+である. また
+
+$$
+\begin{aligned}
+\frac{f(\theta, y)}{\displaystyle \int_0^\infty f(\theta, y) d\theta} = \frac{\theta^{y - \frac{1}{2}}e^{-\theta}}{\Gamma(y + \frac{1}{2})}
+\end{aligned}
+$$
+
+であり, これは $\operatorname{dgamma} \left(\theta, y + \frac{1}{2}, 1 \right)$ である.
+
+
+
 [^解釈]: 解釈まではよくわからなかった. 誰か詳しい人がいたらコメントが欲しいです.
 [^引用252]: p252の3.3の問題文
