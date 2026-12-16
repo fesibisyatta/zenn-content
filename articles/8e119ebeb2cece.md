@@ -1024,6 +1024,55 @@ $$
 
 を得る.
 
+### (b)
+$y_i \mid \theta \sim \operatorname{Poisson}(\theta),\,  p_k \sim \operatorname{dgamma}(\theta,a_k,b_k)$ とする. ただし, $i = 1, \cdots, n,\, k = 1, \cdots, K$ である.
+
+$$
+\begin{aligned}
+p(\theta \mid y_1, \cdots, y_n) &\propto \tilde{p}(\theta)p(y_1,\ldots,y_n\mid\theta)
+\\[6pt]
+&= \prod_{i=1}^{n}
+\frac{\theta^{y_i}}{y_i!}e^{-\theta}
+\times
+\sum_{k=1}^{K}w_kp_k(\theta)
+\\[6pt]
+&\propto
+\theta^{n\bar{y}}e^{-n\theta}
+\times
+\left(
+\sum_{k=1}^{K}w_k
+\frac{{b_k}^{a_k}}{\Gamma(a_k)}
+\theta^{a_k -1}e^{-b_k \theta}
+\right)
+\\[6pt]
+&= \sum_{k=1}^{K}w_k
+\frac{{b_k}^{a_k}}{\Gamma(a_k)}
+\theta^{n\bar{y}+a_k -1}
+e^{-(n+b_k)\theta}
+\\[6pt]
+&= \sum_{k=1}^{K}w_k
+\frac{{b_k}^{a_k}}{\Gamma(a_k)}
+\times
+\frac{(n+b_k)^{n\bar{y}+a_k}}
+{\Gamma(n\bar{y}+a_k)}
+\theta^{n\bar{y}+a_k-1}
+e^{-(n+b_k)\theta}
+\times
+\frac{\Gamma(n\bar{y}+a_k)}
+{(n+b_k)^{n\bar{y}+a_k}}
+\\[6pt]
+
+&= \sum_{k=1}^{K} w_k
+\frac{\Gamma(n \bar{y} + a_k)}{\Gamma(a_k)}
+
+\frac{{b_k}^{a_k}}{(n+b_k)^{n\bar{y}+a_k}}
+\operatorname{dgamma}
+(\theta,n\bar{y}+a_k,n+b_k)
+\end{aligned}
+$$
+
+である.
+
 ## 演習問題3.6
 ### (a)
 
@@ -1574,6 +1623,386 @@ $$
 であり, これは $\operatorname{dgamma} \left(\theta, y + \frac{1}{2}, 1 \right)$ である.
 
 
+## 演習問題3.13
+
+### (a)
+$Y_1,\ldots,Y_n \sim \operatorname{Bin}(1,\theta), p(y \mid \theta) = \theta^y(1-\theta)^{1-y}$ であるので
+
+$$
+\begin{aligned}
+L(\theta \mid y_1,\ldots,y_n)
+&= \prod_{i=1}^{n}\theta^{y_i}(1-\theta)^{1-y_i}\\
+&= \theta^{\sum_{i=1}^{n}y_i}
+(1-\theta)^{n-\sum_{i=1}^{n}y_i}
+\end{aligned}
+$$
+
+
+
+$$
+\begin{aligned}
+\ell(\theta \mid y_1,\ldots,y_n)
+&= \left(\sum_{i=1}^{n}y_i\right)\log\theta
++ \left(n-\sum_{i=1}^{n}y_i\right)\log(1-\theta)\\
+&= n\bar{y}\log\theta
++ n(1-\bar{y})\log(1-\theta)
+\end{aligned}
+
+$$
+
+である.
+
+$$
+\frac{\partial\ell}{\partial\theta}
+= \frac{n\bar{y}}{\theta}
+- \frac{n(1-\bar{y})}{1-\theta}
+= 0
+$$
+
+より
+
+$$
+
+\boxed{\hat{\theta}_{\mathrm{MLE}}=\bar{y}}
+
+$$
+
+を得る. また
+
+$$
+\frac{\partial\ell}{\partial\theta}
+= \frac{n\bar{y}}{\theta}
+- \frac{n(1-\bar{y})}{1-\theta}, \qquad
+
+\frac{\partial^2\ell}{\partial\theta^2}
+= -\frac{n\bar{y}}{\theta^2}
+- \frac{n(1-\bar{y})}{(1-\theta)^2}
+$$
+
+であるから
+
+$$
+\begin{aligned}
+J(\theta)
+&= -\frac{\partial^2\ell}{\partial\theta^2}\\
+&= \frac{n\bar{y}}{\theta^2}
++ \frac{n(1-\bar{y})}{(1-\theta)^2}\\
+&= \frac{
+n\bar{y}(1-\theta)^2+n(1-\bar{y})\theta^2
+}{
+\theta^2(1-\theta)^2
+}\\
+&= \frac{
+n\bar{y}-2n\bar{y}\theta+n\theta^2
+}{
+\theta^2(1-\theta)^2
+}
+\end{aligned}
+
+$$
+
+$$
+\begin{aligned}
+J(\hat{\theta})
+&= -\left.
+\frac{\partial^2\ell}{\partial\theta^2}
+\right|_{\theta=\hat{\theta}}\\
+&= -\left(
+-\frac{n\bar{y}}{\bar{y}^2}
+-\frac{n(1-\bar{y})}{(1-\bar{y})^2}
+\right)\\
+&= \frac{n}{\bar{y}}+\frac{n}{1-\bar{y}}\\
+&= n\left(
+\frac{1-\bar{y}+\bar{y}}{\bar{y}(1-\bar{y})}
+\right)\\
+&= \frac{n}{\bar{y}(1-\bar{y})}
+\end{aligned}
+$$
+
+$$
+\boxed{
+\frac{J(\hat{\theta})}{n}
+=\frac{1}{\bar{y}(1-\bar{y})}
+}
+$$
+
+を得る.
+
+### (b)
+
+$$
+\begin{aligned}
+\log p_U(\theta)
+&= \frac{\ell(\theta \mid y)}{n}+c\\
+&= \bar{y}\log\theta
++(1-\bar{y})\log(1-\theta)+c
+\end{aligned}
+$$
+
+より
+
+$$
+\begin{aligned}
+p_U(\theta)
+&= \exp\left\{
+\bar{y}\log\theta
++(1-\bar{y})\log(1-\theta)+c
+\right\}\\
+&= e^c\theta^{\bar{y}}(1-\theta)^{1-\bar{y}} \\
+&= c^\prime \theta^{\bar{y}}(1-\theta)^{1-\bar{y}}
+\end{aligned}
+
+$$
+
+である. 事前分布は, パラメータ全域で積分すると1になるので
+
+$$
+
+\begin{aligned}
+\int_0^1 p_U(\theta)d\theta=1
+&\iff c^\prime \int_0^1
+\theta^{\bar{y}}(1-\theta)^{1-\bar{y}}d\theta=1\\
+&\iff c^\prime B(1+\bar{y},2-\bar{y})=1\\
+&\iff c^\prime =\frac{1}{B(1+\bar{y},2-\bar{y})}
+\end{aligned}
+$$
+
+である. つまり
+
+$$
+\begin{aligned}
+p_U(\theta)
+&= \frac{1}{B(1+\bar{y},2-\bar{y})}
+\theta^{\bar{y}}(1-\theta)^{1-\bar{y}}\\
+\end{aligned}
+$$
+
+である.
+
+$$
+\therefore\quad
+\boxed{
+\theta\sim\operatorname{Beta}(1+\bar{y},2-\bar{y})
+}
+$$
+
+また
+
+$$
+
+\begin{aligned}
+\log p_U(\theta)
+&= \bar{y}\log\theta + (1-\bar{y})\log(1-\theta)  - \log B(1+\bar{y},2-\bar{y}) \\
+\frac{\partial}{\partial\theta}\log p_U(\theta) &= \frac{\bar{y}}{\theta} - \frac{1-\bar{y}}{1-\theta} \\
+
+\frac{\partial^2}{\partial\theta^2}\log p_U(\theta)
+&= -\frac{\bar{y}}{\theta^2} - \frac{1-\bar{y}}{(1-\theta)^2}
+\end{aligned}
+$$
+
+
+より
+
+$$
+
+\boxed{
+-\frac{\partial^2}{\partial\theta^2}\log p_U(\theta)
+= \frac{\bar{y}}{\theta^2}
++ \frac{1-\bar{y}}{(1-\theta)^2}
+}
+
+$$
+
+### (c)
+
+$$
+\begin{aligned}
+&p_0(\theta)p(y_1,\ldots,y_n \mid \theta)
+\\[6pt]
+&= \frac{1}{B(1+\bar{y},2-\bar{y})}
+\theta^{\bar{y}}(1-\theta)^{1-\bar{y}}
+\times \prod_{i=1}^{n}
+\theta^{y_i}(1-\theta)^{1-y_i}
+\\[6pt]
+&= \frac{1}{B(1+\bar{y},2-\bar{y})}
+\theta^{\bar{y}+n\bar{y}}
+(1-\theta)^{1-\bar{y}+n-n\bar{y}}
+\\[6pt]
+&= \frac{1}{B(1+\bar{y},2-\bar{y})}
+\theta^{(n+1)\bar{y}}
+(1-\theta)^{(n+1)(1-\bar{y})}
+\\[6pt]
+&\propto \operatorname{dbeta}
+\left(
+\theta,
+(n+1)\bar{y}+1,
+(n+1)(1-\bar{y})+1
+\right)
+\end{aligned}
+$$
+
+$$
+\therefore\quad
+\boxed{
+\theta \mid y_1,\ldots,y_n
+\sim \operatorname{Beta}
+\left(
+(n+1)\bar{y}+1,
+(n+1)(1-\bar{y})+1
+\right)
+}
+$$
+
+### (d)
+#### (a)
+$Y_1,\ldots,Y_n \overset{\mathrm{i.i.d.}}{\sim}\operatorname{Poisson}(\theta)$ とする.
+
+$$
+\begin{aligned}
+L(\theta \mid y_1,\ldots,y_n)
+&= \prod_{i=1}^{n}
+\left(
+\frac{\theta^{y_i}}{y_i!}e^{-\theta}
+\right) = \frac{1}{\displaystyle\prod_{i=1}^{n}y_i!}
+\theta^{n\bar{y}}e^{-n\theta} \\
+
+\ell(\theta \mid y_1,\ldots,y_n)
+&= n\bar{y}\log\theta-n\theta -\sum_{i=1}^{n}\log(y_i!) \\
+
+\frac{\partial\ell}{\partial\theta} &= \frac{n\bar{y}}{\theta}-n \\
+
+\end{aligned}
+$$
+
+より 
+
+$$
+\frac{\partial\ell}{\partial\theta}=0\iff \boxed{\hat{\theta}_{\mathrm{MLE}}=\bar{y}}
+$$
+
+である. さらに
+
+$$
+\frac{\partial^2\ell}{\partial\theta^2}
+= -\frac{n\bar{y}}{\theta^2}
+$$
+
+より
+
+$$
+\begin{aligned}
+\frac{J(\hat{\theta})}{n}
+&= \frac{1}{\bar{y}}
+\end{aligned}
+$$
+
+$$
+\boxed{\frac{J(\hat{\theta})}{n}=\frac{1}{\bar{y}}}
+$$
+
+#### (b)
+
+$$
+\begin{aligned}
+\log p_U(\theta)
+&= \frac{\ell(\theta \mid y)}{n}+c\\
+&= \bar{y}\log\theta-\theta -\frac{1}{n}\sum_{i=1}^{n}\log(y_i!)+c
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+p_U(\theta)
+&= c'e^{\bar{y}\log\theta-\theta}\\
+&= c'\theta^{\bar{y}}e^{-\theta}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\int_0^\infty p_0(\theta)d\theta=1
+&\iff C'\int_0^\infty
+\theta^{\bar{y}}e^{-\theta}d\theta=1\\[6pt]
+&\iff C'\Gamma(\bar{y}+1)=1\\[6pt]
+&\iff C'=\frac{1}{\Gamma(\bar{y}+1)}
+\end{aligned}
+$$
+
+$$
+\boxed{
+p_U(\theta)
+=\frac{1}{\Gamma(\bar{y}+1)}
+\theta^{\bar{y}}e^{-\theta}
+}
+$$
+
+つまり
+
+$$
+\boxed{
+\theta\sim\operatorname{Gamma}(\bar{y}+1,1)
+}
+$$
+
+である.
+
+$$
+\begin{aligned}
+
+\log p_U(\theta) &= \bar{y}\log\theta-\theta-\log\Gamma(\bar{y}+1) \\
+
+\frac{\partial}{\partial\theta}\log p_U(\theta) &= \frac{\bar{y}}{\theta}-1 \\
+
+\frac{\partial^2}{\partial\theta^2}\log p_0(\theta) &= -\frac{\bar{y}}{\theta^2} \\
+\end{aligned}
+$$
+
+$$
+\therefore\quad
+\boxed{
+-\frac{\partial^2}{\partial\theta^2}\log p_0(\theta)
+= \frac{\bar{y}}{\theta^2}
+}
+$$
+
+#### (c)
+
+$$
+\begin{aligned}
+&p_U(\theta)p(y_1,\ldots,y_n \mid \theta)
+\\[6pt]
+&= \frac{1}{\Gamma(\bar{y}+1)}
+\theta^{\bar{y}}e^{-\theta}
+\times
+\prod_{i=1}^{n}
+\left(
+\frac{\theta^{y_i}}{y_i!}e^{-\theta}
+\right)
+\\[6pt]
+&= \frac{1}{\displaystyle\prod_{i=1}^{n}y_i!}
+\frac{1}{\Gamma(\bar{y}+1)}
+\theta^{(n+1)\bar{y}}e^{-(n+1)\theta}
+\\[6pt]
+&\propto
+\frac{(n+1)^{(n+1)\bar{y}+1}}
+{\Gamma((n+1)\bar{y}+1)}
+\theta^{(n+1)\bar{y}}e^{-(n+1)\theta}
+\\[6pt]
+&= \operatorname{dgamma}
+\left(
+\theta,(n+1)\bar{y}+1,n+1
+\right)
+\end{aligned}
+$$
+
+$$
+\therefore\quad
+\boxed{
+\theta \mid y_1,\ldots,y_n
+\sim \operatorname{Gamma}
+\left((n+1)\bar{y}+1,n+1\right)
+}
+$$
 
 [^解釈]: 解釈まではよくわからなかった. 誰か詳しい人がいたらコメントが欲しいです.
 [^引用252]: p252の3.3の問題文
