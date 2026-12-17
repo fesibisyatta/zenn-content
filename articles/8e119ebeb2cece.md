@@ -1254,6 +1254,124 @@ $$
 
 ### (d)
 
+## 演習問題3.8
+### (a)
+以下のコードで, ベータ分布の混合分布による描画を行う. なお, 元のベータ分布は
+
+$$
+\begin{aligned}
+\operatorname{dbeta}(\theta_1, a_1, b_1), \quad \operatorname{dbeta}(\theta_2, a_2, b_2) 
+\end{aligned}
+$$
+
+とすると, 2つの分布の混合分布は, 重みを $w_j$ とすれば
+
+$$
+\sum_{j = 1}^2 w_j \operatorname{dbeta}(\theta, a_j, b_j)
+$$
+
+として表される. 本問では, $a_1 = 5, b_1 = 5$ および $a_2 = 4, b_2 = 8$ であるので, $w_1 = 0.2$ とすると, $\theta$ の事前分布は
+
+$$
+\theta \sim \frac{1}{5} \operatorname{dbeta}(\theta, 5, 5) + \frac{4}{5} \operatorname{dbeta}(\theta, 4, 8)
+$$
+
+である.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import beta
+
+plt.rcParams['font.family'] = 'Hiragino Sans'
+plt.style.use('ggplot')  # Use ggplot style for better aesthetics
+
+theta = np.linspace(0, 1, 1000)
+
+a1, b1 = 5, 5
+a2, b2 = 4, 8
+
+p1 = beta.pdf(theta, a1, b1)
+p2 = beta.pdf(theta, a2, b2)
+prior = 0.2 * p1 + 0.8 * p2
+
+plt.plot(theta, p1, color="royalblue", linestyle="--", label=f"a = {a1}, b = {b1}")
+plt.plot(theta, p2, color="steelblue", linestyle="-.", label=f"a = {a2}, b = {b2}")
+plt.plot(theta, prior, color="red", linestyle="-", label="mixture prior")
+
+plt.xlabel(r"$\theta$")
+plt.ylabel("Density")
+plt.legend()
+plt.show()
+```
+
+![](/images/section-3/3-8-a.png)
+
+### (b)
+50回コインを振るのが面倒だったので, 手元の平成4年の10円硬貨を10回投げることにした. 結果は以下であり, 表が出れば1, 裏であれば0を格納.
+
+```python
+# 50回以上を投げるのは大変なので10回までにした（平成4年 10円硬貨）
+table = np.array([1, 0, 0, 1, 1, 0, 1, 1, 0, 0])
+```
+
+### (c)
+
+$$
+\begin{aligned}
+p(\theta\mid y)
+&\propto p(y\mid\theta)p(\theta)\\
+&=\sum_{j=1}^{2}
+\binom{n}{y}\theta^y(1-\theta)^{n-y}
+\times w_j
+\times\frac{1}{B(a_j,b_j)}
+\theta^{a_j-1}(1-\theta)^{b_j-1}\\
+&=\sum_{j=1}^{2}
+w_j\frac{\binom{n}{y}}{B(a_j,b_j)}
+\theta^{y+a_j-1}(1-\theta)^{n-y+b_j-1}\\
+&=\sum_{j=1}^{2}
+\left(
+w_j\frac{\binom{n}{y}}{B(a_j,b_j)}
+\times B(y+a_j,n-y+b_j)
+\right)\\
+&\qquad\times
+\frac{1}{B(y+a_j,n-y+b_j)}
+\theta^{y+a_j-1}(1-\theta)^{n-y+b_j-1}\\
+&\propto \sum_{j=1}^{2}
+\underbrace{
+w_j\frac{B(y+a_j,n-y+b_j)}{B(a_j,b_j)}
+}_{w_j^*} \operatorname{dbeta}(\theta,y+a_j,n-y+b_j) \\
+&= \sum_{j=1}^{2} w_j^* \operatorname{dbeta}(\theta,y+a_j,n-y+b_j) \\
+
+
+\end{aligned}
+$$
+
+であるので, 正規化定数を考慮すると
+
+$$
+\begin{aligned}
+p(\theta\mid y) 
+ &= \sum_{j=1}^{2} \left(
+    \frac{w_j\frac{\displaystyle B(y+a_j,n-y+b_j)}{\displaystyle B(a_j,b_j)}}{\displaystyle \sum_{l = 1}^2 w_l\frac{B(y+a_l,n-y+b_l)}{B(a_l,b_l)}} \right)
+    \operatorname{dbeta}(\theta,y+a_j,n-y+b_j) \\
+\end{aligned}
+$$
+
+となる. (b) の結果を代入すると, $n = 10, y = 5$ であるので
+
+$$
+\begin{aligned}
+\theta \mid y &\sim \frac{B(10, 10)B(4, 8)}{B(10, 10)B(4, 8)+ 4 B(9 , 13)B(5, 5)} \operatorname{dbeta}(\theta, 10 , 10) \\
+&\qquad + \frac{4 B(9 , 13)B(5, 5)}{B(10, 10)B(4, 8) + 4 B(9 , 13)B(5, 5)} \operatorname{dbeta}(\theta, 9 , 13)
+\end{aligned}
+$$
+
+となる.
+
+### (d)
+
+
 ## 演習問題3.9
 
 ### (a)
