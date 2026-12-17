@@ -1370,6 +1370,60 @@ $$
 となる.
 
 ### (d)
+手元の100円硬貨で, 10回試行したところ
+
+```python
+np.array([0, 0, 1, 1, 0, 0, 0, 1, 0, 0])
+```
+
+であった.
+
+```python
+lam = 0.7
+
+# 2枚目のコインの事前分布
+a2 = np.concatenate([a, a_post])
+b2 = np.concatenate([b, b_post])
+w2 = np.concatenate([
+    (1 - lam) * w,
+    lam * w_post
+])
+
+# 2枚目のコインの観測データ
+n2, y2 = 10, 3
+
+# 事後分布のパラメータ
+a2_post = a2 + y2
+b2_post = b2 + n2 - y2
+
+# 事後混合比率
+w2_post = softmax(
+    np.log(w2)
+    + betaln(a2_post, b2_post)
+    - betaln(a2, b2)
+)
+
+# 事前分布と事後分布
+prior2 = sum(
+    wi * beta.pdf(theta, ai, bi)
+    for wi, ai, bi in zip(w2, a2, b2)
+)
+
+posterior2 = sum(
+    wi * beta.pdf(theta, ai, bi)
+    for wi, ai, bi in zip(w2_post, a2_post, b2_post)
+)
+
+plt.plot(theta, prior, ":", label="Original prior")
+plt.plot(theta, prior2, "--", label="Prior (coin 2)")
+plt.plot(theta, posterior2, label="Posterior (coin 2)")
+plt.xlabel(r"$\theta$")
+plt.ylabel("Density")
+plt.legend()
+plt.show()
+```
+
+![](/images/section-3/3-8-b.png)
 
 
 ## 演習問題3.9
